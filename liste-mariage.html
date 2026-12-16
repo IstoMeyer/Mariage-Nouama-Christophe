@@ -565,12 +565,15 @@
       </div>
       <div class="selection-note" id="selection-note" aria-live="polite">Aucune étape choisie pour le moment.</div>
       <form class="message-form" id="message-form">
-        <label for="guest-message">Votre message ou votre idée</label>
-        <textarea id="guest-message" name="message" maxlength="2000" required placeholder="Partagez-nous votre idée, un mot doux ou une suggestion pour le voyage…"></textarea>
-        <span class="message-hint">La liste des étapes choisies apparaît dans ce champ. Vous pouvez aussi écrire votre propre message.</span>
         <label for="guest-email">Votre adresse email</label>
         <input id="guest-email" name="email" type="email" autocomplete="email" autocapitalize="off" required placeholder="nom@exemple.fr">
         <span class="message-hint">Nous l’ajouterons au message afin de pouvoir vous répondre. Vérifiez le format de l’adresse.</span>
+        <label for="guest-message">Votre message ou votre idée</label>
+        <textarea id="guest-message" name="message" maxlength="2000" required placeholder="Partagez-nous votre idée, un mot doux ou une suggestion pour le voyage…"></textarea>
+        <span class="message-hint">La liste des étapes choisies apparaît dans ce champ. Vous pouvez aussi écrire votre propre message.</span>
+        <label for="guest-participation">Votre participation au voyage de noces</label>
+        <input id="guest-participation" name="participation" type="number" min="10" step="10" inputmode="decimal" required placeholder="100">
+        <span class="message-hint">Montant en tranches de 10,00 CHF, par exemple : 100,00 CHF.</span>
         <button type="submit">Envoyer ma participation à la liste de mariage</button>
         <span class="message-hint" id="submit-status" aria-live="polite"></span>
       </form>
@@ -585,6 +588,7 @@
     const messageForm = document.querySelector("#message-form");
     const messageField = messageForm.elements.message;
     const emailField = messageForm.elements.email;
+    const participationField = messageForm.elements.participation;
     const selectionPrefix = "Étapes choisies :";
     const selectionPrompt = "Un grand merci à toi et fais nous part de tes idées directement :";
 
@@ -655,7 +659,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: messageField.value,
-            email: emailField.value
+            email: emailField.value,
+            participation: participationField.value
           })
         });
         const result = await response.json();
@@ -667,6 +672,7 @@
         submitStatus.textContent = "Votre participation a bien été envoyée. Merci beaucoup !";
         messageField.value = "";
         emailField.value = "";
+        participationField.value = "";
         cards.forEach((card) => {
           card.classList.remove("is-selected");
           const button = card.querySelector(".choose");

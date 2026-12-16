@@ -12,6 +12,7 @@ export default async (request) => {
   const email = process.env.TITAN_EMAIL;
   const password = process.env.TITAN_PASSWORD;
   const host = process.env.TITAN_SMTP_HOST;
+  const recipientEmail = "mariage@nouamachristophe.com";
 
   if (!email || !password || !host) {
     return Response.json(
@@ -32,6 +33,8 @@ export default async (request) => {
 
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
   const guestEmail = typeof payload.email === "string" ? payload.email.trim() : "";
+  const participation = typeof payload.participation === "string" ? payload.participation.trim() : "";
+  const participationAmount = Number(participation);
 
   if (!message || message.length > 2000) {
     return Response.json(
@@ -47,6 +50,18 @@ export default async (request) => {
     );
   }
 
+  if (
+    !participation ||
+    !Number.isFinite(participationAmount) ||
+    participationAmount < 10 ||
+    participationAmount % 10 !== 0
+  ) {
+    return Response.json(
+      { success: false, error: "Veuillez indiquer une participation valide en tranches de 10,00 CHF." },
+      { status: 400 }
+    );
+  }
+
   try {
     const transporter = nodemailer.createTransport({
       host: host,
@@ -58,13 +73,22 @@ export default async (request) => {
       }
     });
 
-    await transporter.sendMail({
-      from: email,
-      to: email,
-      replyTo: guestEmail,
-      subject: "Participation à notre liste de mariage",
-      text: `${message}\n\nAdresse email pour répondre : ${guestEmail}`
-    });
+    await Promise.all([
+      transporter.sendMail({
+        from: email,
+        to: recipientEmail,
+        replyTo: guestEmail,
+        subject: "Nouvelle participation à notre liste de mariage",
+        text: `${message}\n\nParticipation au voyage de noces : ${participationAmount.toFixed(2)} CHF\n\nAdresse email pour répondre : ${guestEmail}`
+      }),
+      transporter.sendMail({
+        from: email,
+        to: guestEmail,
+        replyTo: recipientEmail,
+        subject: "Confirmation de votre participation au voyage de noces",
+        text: `Bonjour,\n\nMerci pour votre participation au voyage de noces.\n\nVotre message :\n${message}\n\nMontant : ${participationAmount.toFixed(2)} CHF\n\nNous vous remercions chaleureusement.\nNouama & Christophe`
+      })
+    ]);
 
     return Response.json({
       success: true,
