@@ -86,7 +86,40 @@ export default async (request) => {
         to: guestEmail,
         replyTo: recipientEmail,
         subject: "Confirmation de votre participation au voyage de noces",
-        text: `Bonjour,\n\nMerci pour votre participation au voyage de noces.\n\nVotre message :\n${message}\n\nMontant : ${participationAmount.toFixed(2)} CHF\n\nNous vous remercions chaleureusement.\nNouama & Christophe`
+        text: `Chers amis, chère famille,
+
+Nous tenons à vous remercier du fond du cœur pour votre présence à notre mariage. Nous avons été très heureux de partager cette journée si spéciale avec vous, remplie d’amour, de joie et de merveilleux souvenirs.
+
+Un grand merci également pour votre participation à notre voyage de noces.
+
+Grâce à votre contribution, nous allons pouvoir vivre de merveilleux moments en Australie, découvrir de nouveaux horizons et créer des souvenirs inoubliables pour le début de notre vie de jeunes mariés.
+
+Pour votre participation, vous avez la possibilité de choisir le moyen de paiement qui vous convient le mieux.
+Montant indiqué dans votre formulaire : ${participationAmount.toFixed(2)} CHF
+
+Euro
+
+Bénéficiaire : Christophe Pierre Meyer
+IBAN : LT48 3250 0014 4684 1699
+BIC : REVOLT21
+Nom et adresse de la banque : Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania
+Numéro BIC de la banque correspondante : CHASDEFX
+
+Franc suisse
+
+Bénéficiaire : Revolut Bank UAB
+Adresse du bénéficiaire : Konstitucijos ave. 21B, 08130, Vilnius, Lithuania
+IBAN : CH38 0900 00FH 1638 5932 3
+Message au destinataire (référence) : Christophe Pierre Meyer, CH
+Nom et adresse de la banque : PostFinance AG, Mingerstrasse 20, 3030, Bern, Switzerland
+
+Encore un immense merci pour votre présence, votre contribution, votre affection et toutes vos belles attentions.
+
+Nous nous réjouissons de partager avec vous les souvenirs de ce magnifique voyage, auquel vous aurez contribué. ❤️
+
+Avec toute notre affection,
+
+Nouama et Christophe`
       })
     ]);
 
