@@ -70,11 +70,15 @@ section{display:flex;flex-direction:column;gap:1.75rem}
 .day-head{display:flex;align-items:baseline;justify-content:center;gap:.8rem;flex-wrap:wrap}
 .day-head h3{font-size:1.6rem}
 .day-head span{color:var(--muted);font-style:italic}
+.activities-note{text-align:center;color:var(--muted);font-style:italic;margin:-.5rem 0 0}
 .events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
 .events.single{grid-template-columns:minmax(0,24rem);justify-content:center}
 @media (max-width:34rem){.events{grid-template-columns:minmax(0,1fr)}}
 .event{background:var(--surface);border:1px solid var(--line);border-radius:999px 999px 6px 6px/7rem 7rem 6px 6px;padding:2.6rem 1.2rem 1.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;min-width:0}
 .ill{width:100%;height:8.5rem;background:var(--ink);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;margin-bottom:.9rem}
+.activity-image{display:block;width:100%;height:8.5rem;object-fit:contain;margin-bottom:.9rem;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .activity-image{filter:invert(1);mix-blend-mode:screen}}
+:root[data-theme="dark"] .activity-image{filter:invert(1);mix-blend-mode:screen}
 .event time{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600;font-size:.95rem;letter-spacing:.04em}
 .event strong{font-family:var(--display);font-weight:400;font-size:1.3rem}
 .event em{color:var(--muted)}
@@ -93,14 +97,6 @@ section{display:flex;flex-direction:column;gap:1.75rem}
 .btn:hover{filter:brightness(1.1)}
 .note{color:var(--muted);font-size:.95rem}
 
-.rsvp{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2.2rem clamp(1.2rem,5vw,2.5rem);text-align:center;display:flex;flex-direction:column;gap:1.5rem}
-.deadline{font-family:var(--display);font-size:1.3rem;color:var(--accent)}
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
-.person{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1rem;border-top:1px solid var(--line)}
-.person span{font-family:var(--display);font-size:1.15rem}
-.person a{font-variant-numeric:tabular-nums;font-size:1.1rem;text-decoration:none;user-select:all}
-.copy{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;font:inherit;font-size:.8rem;padding:.2rem .8rem;cursor:pointer}
-.copy:hover{color:var(--ink)}
 
 .story{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
 .story p{max-width:32rem;font-size:1.2rem;line-height:1.8;font-style:italic;text-wrap:pretty}
@@ -185,6 +181,16 @@ footer .mono{font-family:var(--display);letter-spacing:.3em;color:var(--brass);f
         <article class="event"><div class="ill ill-fete" role="img" aria-label="Illustration : Place à la fête !"></div><time>23h30 – 2h30</time><strong>Place à la fête !</strong></article>
       </div>
     </div>
+    <div class="day">
+      <div class="day-head"><h3>Dimanche</h3><span>11 avril 2027</span></div>
+      <p class="activities-note">Activités libres sur réservation</p>
+      <div class="events">
+        <article class="event"><img class="activity-image" src="activite-montgolfiere.jpg" alt="Vol en montgolfière au-dessus de Marrakech" loading="lazy"><strong>Vol en montgolfière</strong></article>
+        <article class="event"><img class="activity-image" src="activite-quad.jpg" alt="Balade en quad dans les environs de Marrakech" loading="lazy"><strong>Tour en quad</strong></article>
+        <article class="event"><img class="activity-image" src="activite-desert-agafay.jpg" alt="Campement dans le désert d'Agafay" loading="lazy"><strong>Désert d'Agafay</strong></article>
+        <article class="event"><img class="activity-image" src="activite-visite-marrakech.png" alt="Visite des ruelles et des souks de Marrakech" loading="lazy"><strong>Visite de Marrakech</strong></article>
+      </div>
+    </div>
   </section>
 
   <div class="star" aria-hidden="true"><svg><use href="#khatam"/></svg></div>
@@ -204,22 +210,6 @@ footer .mono{font-family:var(--display);letter-spacing:.3em;color:var(--brass);f
       </div>
     </div>
   </section>
-
-  <div class="star" aria-hidden="true"><svg><use href="#khatam"/></svg></div>
-
-  <section id="rsvp">
-    <div class="rsvp">
-      <div class="head"><p class="eyebrow">Réponse souhaitée</p><h2>Confirmez votre présence</h2></div>
-      <p>Merci de nous confirmer votre présence et le nombre de personnes par message, au plus tard le</p>
-      <p class="deadline">30 octobre</p>
-      <div class="people">
-        <div class="person"><span>Nouama Charifi</span><a href="tel:+41767793457">+41 76 779 34 57</a><button class="copy" type="button" data-num="+41 76 779 34 57">Copier le numéro</button></div>
-        <div class="person"><span>Christophe Meyer</span><a href="tel:+41797791277">+41 79 779 12 77</a><button class="copy" type="button" data-num="+41 79 779 12 77">Copier le numéro</button></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="star" aria-hidden="true"><svg><use href="#khatam"/></svg></div>
 
   <section id="histoire" class="story">
     <div class="head"><p class="eyebrow">Notre histoire</p><h2>Le chemin ensemble</h2></div>
@@ -245,14 +235,6 @@ footer .mono{font-family:var(--display);letter-spacing:.3em;color:var(--brass);f
     m.textContent=String(Math.floor(ms/6e4)%60).padStart(2,"0");
   }
   tick();setInterval(tick,30000);
-  document.querySelectorAll(".copy").forEach(function(b){
-    b.addEventListener("click",function(){
-      var n=b.dataset.num;
-      function done(){b.textContent="Numéro copié";setTimeout(function(){b.textContent="Copier le numéro"},2000)}
-      try{navigator.clipboard.writeText(n).then(done,function(){sel(b)})}catch(e){sel(b)}
-    });
-  });
-  function sel(b){var a=b.parentNode.querySelector("a");var r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r)}
 })();
 </script>
 </body>
