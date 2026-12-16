@@ -114,6 +114,23 @@
       text-align: center;
     }
     .closing strong { color: var(--accent); }
+    .map-section h2 {
+      margin: 0 0 .9rem;
+      font-size: clamp(1.45rem, 4vw, 1.9rem);
+    }
+    .map-section figure { margin: 0; }
+    .map-section img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+    }
+    .map-section figcaption {
+      margin-top: .65rem;
+      color: var(--muted);
+      font-size: .92rem;
+    }
     .site-footer { margin-top: auto; }
 
     @media (max-width: 34rem) {
@@ -177,6 +194,14 @@
       <p><strong>Nous vous souhaitons un merveilleux séjour sous le soleil de Marrakech !</strong></p>
       <p>Avec toute notre affection,</p>
       <p><strong>Nouama &amp; Christophe 🤍</strong></p>
+    </section>
+
+    <section class="info-section map-section" aria-labelledby="map-title">
+      <h2 id="map-title">Plan d'accès à la Villa Taj</h2>
+      <figure>
+        <img src="plan-acces.png" alt="Plan d'accès à la Villa Taj sur la route d'Amizmiz depuis Marrakech et l'aéroport.">
+        <figcaption>Suivez les indications du plan et réservez votre trajet auprès de New Direction.</figcaption>
+      </figure>
     </section>
 
     <footer class="site-footer">Nouama &amp; Christophe · Marrakech, 2027</footer>
